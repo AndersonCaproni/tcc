@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Fase não encontrada." xml:space="preserve"><value>Étape introuvable.</value></data>
+  <data name="Idioma das perguntas inválido." xml:space="preserve"><value>Langue des questions invalide.</value></data>
+  <data name="Requisição inválida." xml:space="preserve"><value>Requête invalide.</value></data>
+  <data name="Informe um nome válido." xml:space="preserve"><value>Saisissez un nom valide.</value></data>
+  <data name="Informe um email válido." xml:space="preserve"><value>Saisissez un e-mail valide.</value></data>
+  <data name="Informe um e-mail válido." xml:space="preserve"><value>Saisissez un e-mail valide.</value></data>
+  <data name="Informe um assunto entre 3 e 150 caracteres." xml:space="preserve"><value>Saisissez un objet de 3 à 150 caractères.</value></data>
+  <data name="Conteúdo inválido nos campos enviados." xml:space="preserve"><value>Contenu invalide dans les champs envoyés.</value></data>
+  <data name="Muitas mensagens enviadas. Tente novamente em 1 hora." xml:space="preserve"><value>Trop de messages envoyés. Réessayez dans 1 heure.</value></data>
+  <data name="Informe e-mail e senha." xml:space="preserve"><value>Saisissez votre e-mail et votre mot de passe.</value></data>
+  <data name="Credenciais inválidas." xml:space="preserve"><value>E-mail ou mot de passe incorrect.</value></data>
+  <data name="Usuário inativo." xml:space="preserve"><value>Ce compte est inactif.</value></data>
+  <data name="Email já está em uso." xml:space="preserve"><value>Cet e-mail est déjà utilisé.</value></data>
+  <data name="Informe o e-mail." xml:space="preserve"><value>Saisissez votre e-mail.</value></data>
+  <data name="Muitas tentativas. Tente novamente em 1 hora." xml:space="preserve"><value>Trop de tentatives. Réessayez dans 1 heure.</value></data>
+  <data name="Código inválido." xml:space="preserve"><value>Code invalide.</value></data>
+  <data name="Senha inválida." xml:space="preserve"><value>Mot de passe invalide.</value></data>
+  <data name="As senhas não coincidem." xml:space="preserve"><value>Les mots de passe ne correspondent pas.</value></data>
+  <data name="Código inválido ou expirado." xml:space="preserve"><value>Code invalide ou expiré.</value></data>
+  <data name="Para trocar a senha, informe a senha atual e a nova senha." xml:space="preserve"><value>Pour changer de mot de passe, saisissez l'actuel et le nouveau.</value></data>
+  <data name="Senha atual incorreta." xml:space="preserve"><value>Le mot de passe actuel est incorrect.</value></data>
+  <data name="Nenhuma imagem enviada." xml:space="preserve"><value>Aucune image envoyée.</value></data>
+  <data name="Envie uma imagem (JPG, PNG, WEBP ou GIF)." xml:space="preserve"><value>Envoyez une image (JPG, PNG, WEBP ou GIF).</value></data>
+  <data name="Usuário não encontrado." xml:space="preserve"><value>Utilisateur introuvable.</value></data>
+  <data name="Envie ao menos uma resposta." xml:space="preserve"><value>Envoyez au moins une réponse.</value></data>
+  <data name="Nenhuma das respostas pertence a esta fase." xml:space="preserve"><value>Aucune réponse n'appartient à cette étape.</value></data>
+  <data name="Usuário inválido no token." xml:space="preserve"><value>Utilisateur invalide dans le jeton.</value></data>
+  <data name="A senha deve ter pelo menos {0} caracteres." xml:space="preserve"><value>Le mot de passe doit contenir au moins {0} caractères.</value></data>
+  <data name="Idioma '{0}' não encontrado." xml:space="preserve"><value>Langue '{0}' introuvable.</value></data>
+  <data name="Descreva com pelo menos {0} caracteres." xml:space="preserve"><value>Décrivez avec au moins {0} caractères.</value></data>
+  <data name="A mensagem pode ter no máximo {0} caracteres." xml:space="preserve"><value>Le message peut contenir au maximum {0} caractères.</value></data>
+  <data name="A imagem deve ter no máximo {0} MB." xml:space="preserve"><value>L'image doit faire au maximum {0} Mo.</value></data>
+  <data name="Ocorreu um erro inesperado. Tente novamente em instantes." xml:space="preserve"><value>Une erreur s'est produite. Réessayez dans un instant.</value></data>
+  <data name="Arquivo muito grande. O limite é {0} MB." xml:space="preserve"><value>Fichier trop volumineux. La limite est de {0} Mo.</value></data>
+  <data name="Dados inválidos na requisição." xml:space="preserve"><value>Données invalides dans la requête.</value></data>
+  <data name="Sessão expirada ou inválida. Faça login novamente." xml:space="preserve"><value>Votre session a expiré. Reconnectez-vous.</value></data>
+  <data name="Logout realizado com sucesso." xml:space="preserve"><value>Vous êtes déconnecté.</value></data>
+  <data name="Se o e-mail estiver cadastrado, você receberá um link para redefinir a senha." xml:space="preserve"><value>Si l'e-mail est enregistré, vous recevrez un lien pour réinitialiser le mot de passe.</value></data>
+  <data name="Senha redefinida com sucesso." xml:space="preserve"><value>Votre mot de passe a été réinitialisé.</value></data>
+  <data name="Muitas tentativas. Aguarde {0} minuto(s) e tente novamente." xml:space="preserve"><value>Trop de tentatives. Attends {0} minute(s) et réessaie.</value></data>
+  <data name="Confirme seu e-mail para entrar. Use o código que enviamos para {0}." xml:space="preserve"><value>Confirmez votre e-mail pour vous connecter. Utilisez le code envoyé à {0}.</value></data>
+  <data name="Informe o código de {0} dígitos." xml:space="preserve"><value>Saisissez le code à {0} chiffres.</value></data>
+  <data name="Este e-mail já foi confirmado. Faça login." xml:space="preserve"><value>Cet e-mail est déjà confirmé. Connectez-vous.</value></data>
+  <data name="Código bloqueado após muitas tentativas. Peça um novo código." xml:space="preserve"><value>Code bloqué après trop de tentatives. Demandez un nouveau code.</value></data>
+  <data name="Código incorreto. Você tem mais {0} tentativa(s)." xml:space="preserve"><value>Code incorrect. Il vous reste {0} tentative(s).</value></data>
+  <data name="Aguarde {0} segundo(s) para pedir um novo código." xml:space="preserve"><value>Patientez {0} seconde(s) avant de demander un nouveau code.</value></data>
+  <data name="Se houver uma conta aguardando confirmação, enviamos um novo código." xml:space="preserve"><value>Si un compte attend une confirmation, nous avons envoyé un nouveau code.</value></data>
+</root>

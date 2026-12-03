@@ -1,0 +1,24 @@
+services:
+  siedro_api:
+    container_name: siedro_api
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    image: siedro_api:latest
+    ports:
+      - "5064:5064"
+    environment:
+      - JWT_KEY=${JWT_KEY}
+      - JWT_ISSUER=${JWT_ISSUER}
+      - JWT_AUDIENCE=${JWT_AUDIENCE}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - EMAIL_Host=${EMAIL_Host}
+      - EMAIL_Port=${EMAIL_Port}
+      - EMAIL_EnableSsl=${EMAIL_EnableSsl}
+      - EMAIL_Username=${EMAIL_Username}
+      - EMAIL_Password=${EMAIL_Password}
+      - EMAIL_From=${EMAIL_From}
+      - EMAIL_FromName=${EMAIL_FromName}
+      - SUPPORT_EMAIL=${SUPPORT_EMAIL}
+      - FRONTEND_URL=${FRONTEND_URL}
+      - CONNECTIONSTRINGS__DEFAULTCONNECTION=${CONNECTIONSTRINGS__DEFAULTCONNECTION}

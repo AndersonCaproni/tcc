@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Instalar o Siedro</title>
+    <meta name="description" content="Adicione o Siedro à tela inicial do seu celular." />
+
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#0066FF" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Siedro" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <script>
+      // Precisa ser a primeira coisa da pagina: o Chrome dispara esse evento
+      // logo apos o load e, sem listener registrado, ele se perde.
+      window.__siedroInstallPrompt = null;
+      window.addEventListener('beforeinstallprompt', function (event) {
+        event.preventDefault();
+        window.__siedroInstallPrompt = event;
+        document.dispatchEvent(new CustomEvent('siedro:installable'));
+      });
+    </script>
+
+    <style>
+      :root {
+        --primary: #0066ff;
+        --primary-dark: #004ec2;
+        --text: #1a1a1a;
+        --text-secondary: #757575;
+        --bg-alt: #f5f7fa;
+        --border: #e5e7eb;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        color: var(--text);
+        background: #fff;
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 420px;
+        text-align: center;
+      }
+
+      .logo {
+        width: 96px;
+        height: 96px;
+        margin: 0 auto 24px;
+        display: block;
+      }
+
+      h1 {
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin-bottom: 10px;
+      }
+
+      .subtitle {
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--text-secondary);
+        margin-bottom: 28px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 15px 28px;
+        border: none;
+        border-radius: 999px;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        text-decoration: none;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: #fff;
+        box-shadow: 0 4px 14px rgba(0, 102, 255, 0.3);
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 102, 255, 0.4);
+      }
+
+      .btn-icon {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+      }
+
+      .steps {
+        text-align: left;
+        background: var(--bg-alt);
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 20px;
+        border: var(--border) 1px solid; 
+      }
+
+      .step {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 14.5px;
+        line-height: 1.5;
+      }
+
+      .step + .step {
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+      }
+
+      .step-num {
+        flex-shrink: 0;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--primary);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .inline-icon {
+        display: inline-block;
+        vertical-align: -4px;
+        width: 17px;
+        height: 17px;
+        margin: 0 2px;
+        color: var(--primary);
+      }
+
+      .secondary-link {
+        display: inline-block;
+        margin-top: 22px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        text-decoration: none;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 2px;
+      }
+
+      .secondary-link:hover {
+        color: var(--primary);
+      }
+
+      .success {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: rgba(0, 102, 255, 0.08);
+        color: var(--primary);
+        font-size: 14.5px;
+        font-weight: 600;
+        padding: 14px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --text: #101216;
+          --text-secondary: #494a4d;
+          --bg-alt: #E6F0FF;
+          --border: #9fb6e4;
+        }
+        body {
+          background: #F8F9FE;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="card">
+      <img src="/icons/logo.png" alt="Siedro" class="logo" />
+
+      <!-- Estado 1: da pra chamar o prompt nativo (Chrome / Edge / Android) -->
+      <section id="state-prompt" hidden>
+        <h1>Instale o Siedro</h1>
+        <p class="subtitle">
+          Adicione o app à sua tela inicial e use como um aplicativo normal, em tela cheia.
+        </p>
+        <button class="btn btn-primary" id="install-btn">
+          Instalar agora
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+          </svg>
+        </button>
+      </section>
+
+      <!-- Estado 2: iOS, onde nao existe API de instalacao -->
+      <section id="state-ios" hidden>
+        <h1>Instale o Siedro</h1>
+        <p class="subtitle">
+          No iPhone e no iPad a instalação é feita pelo próprio Safari, em dois toques.
+        </p>
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">1</span>
+            <span>
+              Toque em
+              <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 16V3m0 0L8 7m4-4l4 4" />
+                <path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+              </svg>
+              <strong>Compartilhar</strong>, na barra do Safari.
+            </span>
+          </div>
+          <div class="step">
+            <span class="step-num">2</span>
+            <span>Escolha <strong>Adicionar à Tela de Início</strong> e confirme.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Estado 3: navegador sem suporte a instalacao -->
+      <section id="state-manual" hidden>
+        <h1>Instale o Siedro</h1>
+        <p class="subtitle">
+          Abra o menu do seu navegador e procure por <strong>Instalar aplicativo</strong> ou
+          <strong>Adicionar à tela inicial</strong>.
+        </p>
+        <p class="subtitle" id="manual-hint" hidden></p>
+      </section>
+
+      <!-- Estado 4: ja instalado -->
+      <section id="state-done" hidden>
+        <h1>Tudo certo!</h1>
+        <div class="success">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6L9 17l-5-5" />
+          </svg>
+          Siedro instalado no seu dispositivo
+        </div>
+        <a class="btn btn-primary" href="/">Abrir o Siedro</a>
+      </section>
+
+      <a class="secondary-link" href="/" id="skip-link">Continuar no navegador</a>
+    </main>
+
+    <script>
+      (function () {
+        var ua = navigator.userAgent;
+        var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var isFirefox = /Firefox/.test(ua);
+
+        function show(id) {
+          ['state-prompt', 'state-ios', 'state-manual', 'state-done'].forEach(function (s) {
+            document.getElementById(s).hidden = s !== id;
+          });
+          document.getElementById('skip-link').hidden = id === 'state-done';
+        }
+
+        function isInstalled() {
+          return (
+            window.matchMedia('(display-mode: standalone)').matches ||
+            window.navigator.standalone === true
+          );
+        }
+
+        function render() {
+          if (isInstalled()) return show('state-done');
+          if (window.__siedroInstallPrompt) return show('state-prompt');
+          if (isIOS) return show('state-ios');
+
+          show('state-manual');
+          if (isFirefox) {
+            var hint = document.getElementById('manual-hint');
+            hint.textContent = 'No Firefox para Android a opção aparece como "Instalar" no menu ⋮.';
+            hint.hidden = false;
+          }
+        }
+
+        // O evento pode chegar depois do primeiro render; quando chegar, trocamos o estado.
+        document.addEventListener('siedro:installable', render);
+        window.addEventListener('appinstalled', function () {
+          window.__siedroInstallPrompt = null;
+          show('state-done');
+        });
+
+        document.getElementById('install-btn').addEventListener('click', function () {
+          var prompt = window.__siedroInstallPrompt;
+          if (!prompt) return render();
+
+          prompt.prompt();
+          prompt.userChoice.then(function (choice) {
+            // O evento so pode ser usado uma vez; o Chrome dispara outro se o usuario recusar.
+            window.__siedroInstallPrompt = null;
+            if (choice.outcome !== 'accepted') render();
+          });
+        });
+
+        render();
+
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.register('/sw.js').catch(function () {
+            // Sem SW o Chrome nao oferece instalacao; as instrucoes manuais seguem valendo.
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

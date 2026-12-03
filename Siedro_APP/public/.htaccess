@@ -1,0 +1,41 @@
+Options -MultiViews
+RewriteEngine On
+RewriteBase /
+
+# Arquivo ou diretorio existe: serve direto, sem passar pelo fallback.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Asset que nao existe tem que dar 404 de verdade.
+#
+# Sem isso o fallback abaixo devolve index.html com status 200 no lugar do
+# arquivo. O navegador tenta parsear HTML como fonte/JS e falha em silencio
+# (os icones viram quadradinhos), e pior: o cache do servidor guarda esse HTML
+# sob a URL do asset, entao o problema persiste mesmo depois do arquivo subir.
+RewriteCond %{REQUEST_URI} \.(js|mjs|css|ttf|otf|woff2?|eot|png|jpe?g|gif|svg|webp|mp4|ico|json|webmanifest|map)$ [NC]
+RewriteRule ^ - [L,R=404]
+
+# Resto: rota do SPA.
+RewriteRule ^ index.html [QSA,L]
+
+# O Apache nao conhece .webmanifest por padrao e serviria como octet-stream.
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+# O service worker nunca pode ser servido do cache, senao um deploy novo
+# fica preso atras da versao antiga do sw.js.
+<IfModule mod_headers.c>
+  <FilesMatch "^sw\.js$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </FilesMatch>
+
+  # O index.html tambem responde por toda rota do SPA e, durante a janela de
+  # deploy, por assets que ainda nao subiram. Se o CDN puder cachear essa
+  # resposta, ela fica presa sob a URL do asset ate o TTL expirar -- foi assim
+  # que a fonte do Ionicons virou HTML no Cloudflare por 4 horas.
+  <FilesMatch "^index\.html$">
+    Header set Cache-Control "no-store, must-revalidate"
+  </FilesMatch>
+</IfModule>

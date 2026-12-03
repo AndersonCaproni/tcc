@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="%LANG_ISO_CODE%">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
+    <title>%WEB_TITLE%</title>
+
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#0066FF" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Siedro" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+      /* Fundo do app desde o primeiro quadro (antes era branco até o JS carregar). */
+      html, body { background: #F2F7FF; }
+      /* Abertura em HTML: igual à TelaAbertura do app, que a substitui sem piscar. */
+      .abertura {
+        position: fixed; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        background: linear-gradient(180deg, #CFE2FF 0%, #F2F7FF 55%, #F2F7FF 100%);
+      }
+      .abertura-medalhao {
+        width: 176px; height: 176px; border-radius: 50%; background: #fff; box-sizing: border-box;
+        border: 6px solid #E5EFFF; box-shadow: 0 12px 32px rgba(11, 58, 140, 0.18);
+        display: flex; align-items: center; justify-content: center; overflow: hidden;
+      }
+      .abertura-pontos { display: flex; gap: 7px; height: 20px; align-items: flex-end; margin-top: 28px; }
+      .abertura-pontos span {
+        width: 10px; height: 10px; border-radius: 50%; background: #0066FF;
+        animation: pular 920ms ease-in-out infinite;
+      }
+      .abertura-pontos span:nth-child(2) { animation-delay: 140ms; }
+      .abertura-pontos span:nth-child(3) { animation-delay: 280ms; }
+      @keyframes pular { 0%, 61%, 100% { transform: translateY(0); } 30% { transform: translateY(-9px); } }
+      @media (prefers-reduced-motion: reduce) { .abertura-pontos span { animation: none; } }
+    </style>
+
+    <script>
+      // O beforeinstallprompt dispara antes do bundle React montar, entao guardamos
+      // o evento aqui pra /instalar (ou qualquer tela) poder usar depois.
+      window.__siedroInstallPrompt = null;
+      window.addEventListener('beforeinstallprompt', function (event) {
+        event.preventDefault();
+        window.__siedroInstallPrompt = event;
+      });
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function () {
+            // Sem SW o app continua funcionando, so perde o offline e o prompt de instalacao.
+          });
+        });
+      }
+    </script>
+  </head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript>
+      You need to enable JavaScript to run this app.
+    </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root">
+      <div class="abertura" aria-hidden="true">
+        <div class="abertura-medalhao"><img src="/icons/icon-512.png" width="150" height="150" alt="" /></div>
+        <div class="abertura-pontos"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </body>
+</html>

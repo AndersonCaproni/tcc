@@ -1,0 +1,44 @@
+name: Deploy App (React Native Web) to Hostinger
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar dependências
+        run: npm install
+
+      - name: Build do projeto (web)
+        run: npx expo export -p web
+        env:
+          EXPO_PUBLIC_API_URL: ${{ secrets.EXPO_PUBLIC_API_URL }}
+
+      - name: Deploy via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/
+          server-dir: /app/
+          protocol: ftp
+          port: 21
+          # O exclude padrão da action ignora **/node_modules/**, e o expo export
+          # gera as fontes dos ícones em dist/assets/node_modules/@expo/vector-icons/...
+          # Sobrescrevendo aqui para que os .ttf sejam enviados.
+          exclude: |
+            **/.git*
+            **/.git*/**
